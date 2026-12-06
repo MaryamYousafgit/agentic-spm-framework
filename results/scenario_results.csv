@@ -1,0 +1,26 @@
+scenario,description,agent,is_target_agent,priority,recommendation,target_check_passed,scenario_runtime_ms
+Unassigned work,An open task has no owner.,Planning Agent,True,Medium,Assign an owner to 'Prepare API tests' before work starts.,True,0.0344
+Unassigned work,An open task has no owner.,Estimation Agent,False,Medium,There are 3 story points across 1 unfinished tasks. Review estimates for high-priority work before committing to the next sprint.,,0.0344
+Unassigned work,An open task has no owner.,Risk Agent,False,Low,No overdue tasks detected. Continue checking blockers and deadline changes.,,0.0344
+Unassigned work,An open task has no owner.,Coordination Agent,False,Low,There are 0 active tasks. Hold a short dependency check before moving more work into progress.,,0.0344
+Unassigned work,An open task has no owner.,Quality Agent,False,Low,0 task(s) are marked done. Confirm each has acceptance evidence and a review outcome.,,0.0344
+Overdue high-priority work,An unfinished high-priority task is past its due date.,Planning Agent,False,High,Prioritize 'Fix payment bug' and confirm its dependencies are clear.,,0.0448
+Overdue high-priority work,An unfinished high-priority task is past its due date.,Estimation Agent,False,Medium,There are 3 story points across 1 unfinished tasks. Review estimates for high-priority work before committing to the next sprint.,,0.0448
+Overdue high-priority work,An unfinished high-priority task is past its due date.,Risk Agent,True,High,1 unfinished task(s) are overdue: Fix payment bug. Re-plan dates and discuss blockers.,True,0.0448
+Overdue high-priority work,An unfinished high-priority task is past its due date.,Coordination Agent,False,Low,There are 0 active tasks. Hold a short dependency check before moving more work into progress.,,0.0448
+Overdue high-priority work,An unfinished high-priority task is past its due date.,Quality Agent,False,Low,0 task(s) are marked done. Confirm each has acceptance evidence and a review outcome.,,0.0448
+High work in progress,Four tasks are currently in progress.,Planning Agent,False,Medium,Prioritize 'Active task 1' and confirm its dependencies are clear.,,0.0337
+High work in progress,Four tasks are currently in progress.,Estimation Agent,False,Medium,There are 12 story points across 4 unfinished tasks. Review estimates for high-priority work before committing to the next sprint.,,0.0337
+High work in progress,Four tasks are currently in progress.,Risk Agent,False,Low,No overdue tasks detected. Continue checking blockers and deadline changes.,,0.0337
+High work in progress,Four tasks are currently in progress.,Coordination Agent,True,Medium,4 tasks are in progress. Review work in progress to reduce context switching.,True,0.0337
+High work in progress,Four tasks are currently in progress.,Quality Agent,False,Low,0 task(s) are marked done. Confirm each has acceptance evidence and a review outcome.,,0.0337
+Missing acceptance evidence,A completed task has no acceptance criteria recorded.,Planning Agent,False,Low,The backlog is complete. Review outcomes and prepare the next iteration.,,0.0092
+Missing acceptance evidence,A completed task has no acceptance criteria recorded.,Estimation Agent,False,Medium,There are 0 story points across 0 unfinished tasks. Review estimates for high-priority work before committing to the next sprint.,,0.0092
+Missing acceptance evidence,A completed task has no acceptance criteria recorded.,Risk Agent,False,Low,No overdue tasks detected. Continue checking blockers and deadline changes.,,0.0092
+Missing acceptance evidence,A completed task has no acceptance criteria recorded.,Coordination Agent,False,Low,There are 0 active tasks. Hold a short dependency check before moving more work into progress.,,0.0092
+Missing acceptance evidence,A completed task has no acceptance criteria recorded.,Quality Agent,True,Medium,1 completed task(s) have no recorded acceptance criteria. Add evidence before closing the iteration.,True,0.0092
+Unfinished effort calculation,Completed work should not be included in remaining story points.,Planning Agent,False,Medium,Prioritize 'Build catalogue' and confirm its dependencies are clear.,,0.0119
+Unfinished effort calculation,Completed work should not be included in remaining story points.,Estimation Agent,True,Medium,There are 13 story points across 2 unfinished tasks. Review estimates for high-priority work before committing to the next sprint.,True,0.0119
+Unfinished effort calculation,Completed work should not be included in remaining story points.,Risk Agent,False,Low,No overdue tasks detected. Continue checking blockers and deadline changes.,,0.0119
+Unfinished effort calculation,Completed work should not be included in remaining story points.,Coordination Agent,False,Low,There are 0 active tasks. Hold a short dependency check before moving more work into progress.,,0.0119
+Unfinished effort calculation,Completed work should not be included in remaining story points.,Quality Agent,False,Low,1 task(s) are marked done. Confirm each has acceptance evidence and a review outcome.,,0.0119

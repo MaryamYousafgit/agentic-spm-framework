@@ -28,6 +28,8 @@ if "project" not in st.session_state:
     st.session_state.project = {"name": "QuickCart MVP", "method": "Scrum", "manager": "Project Manager", "goal": "Deliver a minimum viable online shopping experience"}
 if "recommendations" not in st.session_state:
     st.session_state.recommendations = []
+if "latest_run_id" not in st.session_state:
+    st.session_state.latest_run_id = None
 if "activity" not in st.session_state:
     st.session_state.activity = []
 if "autonomy" not in st.session_state:
@@ -119,12 +121,18 @@ elif page == "Agent workspace":
     if st.button("Run all agents", type="primary", use_container_width=True):
         st.session_state.autonomy = st.session_state.autonomy_slider
         new_results = run_orchestration(project, tasks, st.session_state.autonomy)
+        run_id = new_results[0]["id"] if new_results else None
+        for rec in new_results:
+            rec["run_id"] = run_id
+        st.session_state.latest_run_id = run_id
         st.session_state.recommendations.extend(new_results)
         st.session_state.activity.append(f"Orchestrator ran {len(new_results)} agents at autonomy level {st.session_state.autonomy}")
         st.success(f"Orchestration complete: {len(new_results)} specialist agents returned recommendations.")
-    if st.session_state.recommendations:
-        st.subheader("Agent recommendations")
-        for rec in st.session_state.recommendations[::-1]:
+    latest_recommendations = [r for r in st.session_state.recommendations if r.get("run_id") == st.session_state.latest_run_id]
+    if latest_recommendations:
+        st.subheader("Latest agent recommendations")
+        st.caption(f"Showing {len(latest_recommendations)} recommendations from the latest run. Earlier runs remain in the record.")
+        for rec in latest_recommendations[::-1]:
             with st.container(border=True):
                 a, b = st.columns([3, 1])
                 a.markdown(f"**{rec['agent']}** · {rec['type']}")
@@ -136,7 +144,7 @@ elif page == "Agent workspace":
 
 elif page == "Approvals & governance":
     st.write("Human oversight keeps important project decisions reviewable. This prototype records approval decisions; it does not silently change project plans.")
-    pending = [r for r in st.session_state.recommendations if r["status"] == "Pending review"]
+    pending = [r for r in st.session_state.recommendations if r["status"] == "Pending review" and r.get("run_id") == st.session_state.latest_run_id]
     st.metric("Recommendations awaiting review", len(pending))
     if not pending:
         st.info("No recommendations are waiting for approval. Run the agents at autonomy level 3 or higher.")

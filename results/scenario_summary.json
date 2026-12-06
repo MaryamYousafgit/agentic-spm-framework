@@ -1,0 +1,16 @@
+{
+  "evaluation_type": "Synthetic, rule-based scenario evaluation",
+  "scenario_count": 5,
+  "agent_invocations": 25,
+  "targeted_rule_checks": 5,
+  "targeted_rule_checks_passed": 5,
+  "targeted_rule_check_rate_percent": 100.0,
+  "total_runtime_ms": 0.215,
+  "mean_scenario_runtime_ms": 0.0268,
+  "limitations": [
+    "Scenarios are synthetic and manually defined.",
+    "Checks verify expected rule-trigger behaviour, not human-rated recommendation quality.",
+    "Runtime is a local prototype measurement and is not a production performance benchmark.",
+    "Agents use deterministic rule-based logic, not a trained language model."
+  ]
+}

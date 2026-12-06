@@ -23,4 +23,27 @@ This is an academic proof-of-concept. The first version uses transparent, rule-b
 
 ## Research connection
 
-The prototype operationalizes the paper's proposed concepts: role-specialized agents, orchestration, shared project context, autonomy levels, human oversight, and delivery monitoring. Any reported results should come from recorded prototype runs and clearly described test scenarios.
+The prototype operationalizes the paper's proposed concepts: role-specialized agents, orchestration, shared project context, autonomy levels, human oversight, and delivery monitoring.
+
+## Scenario evaluation
+
+Run the repeatable synthetic scenario evaluation from the project root:
+
+```powershell
+python experiments.py
+```
+
+The script executes all five specialist agents against five defined project scenarios and writes:
+
+- `results/scenario_results.csv` — agent outputs and scenario-level measurements.
+- `results/scenario_summary.json` — summary of targeted rule checks and local runtime.
+
+The current evaluation contains 5 targeted rule checks across 25 agent invocations. These checks test whether predefined conditions trigger the expected rule-based recommendation. They do not measure human-rated usefulness, compare against a production AI system, or establish general real-world accuracy. Runtime is a local measurement and should not be treated as a production benchmark.
+
+Run automated tests with:
+
+```powershell
+python -m pytest -q
+```
+
+All claims in the accompanying paper should distinguish synthetic scenario checks from user studies or real-world deployment evidence.
